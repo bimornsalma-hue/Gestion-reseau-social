@@ -1,185 +1,80 @@
-# Gestion_Reseau_Social
+# Gestion d'un réseau social (C++)
 
-Projet de programmation orientée objet en C++ : gestion d’un réseau social.
+## Introduction
 
-## 1. Présentation du projet
+Ce projet est une application console développée en C++ dans le cadre du module de Programmation Orientée Objet (3IIR G1, EMSI, A.U. 2026/2027). Elle simule un petit réseau social où l'on peut créer des utilisateurs, ajouter des amis et publier des messages.
 
-Ce projet consiste à développer une application console en C++ permettant de modéliser un réseau social. L’application permet de gérer des utilisateurs standards, des utilisateurs premium, leurs listes d’amis ainsi que leurs publications.
+Il existe deux types d'utilisateurs : les utilisateurs standards et les utilisateurs premium, qui ont un nombre d'amis limité. L'application se manipule à l'aide d'un menu et met en pratique les notions de la POO : encapsulation, héritage, polymorphisme et surcharge d'opérateurs.
 
-Le projet est réalisé dans le cadre du module **Programmation Orientée Objet (POO) en C++**.
+## Fonctionnalités
 
-## 2. Objectifs du projet
+| Élément | Ajouter | Afficher | Modifier | Supprimer |
+|---|---|---|---|---|
+| Utilisateur | 1, 2 (premium) | 5, 6 | 9 (nom), 13 (limite) | 10 |
+| Ami | 3 | 5, 6 | 11 | 12 |
+| Publication | 4 | 5, 6 | 7 | 8 |
 
-- Concevoir un système de gestion d’un réseau social.
-- Créer et gérer des utilisateurs standards et premium.
-- Permettre aux utilisateurs d’ajouter des amis.
-- Gérer les publications des utilisateurs.
-- Appliquer l’héritage entre les classes `Utilisateur` et `UtilisateurPremium`.
-- Utiliser la surcharge des opérateurs `+=` et `<<`.
-- Manipuler les collections avec `std::vector`.
-- Mettre en pratique les principes de la programmation orientée objet.
-- Utiliser Git et GitHub pour le travail collaboratif.
+Les chiffres sont les options du menu. L'option `0` quitte le programme.
 
-## 3. Technologies et outils utilisés
+## Structure du projet
 
-### Langage
+| Fichiers | Rôle |
+|---|---|
+| `Publication.h/.cpp` | Contenu et date d'une publication |
+| `Utilisateur.h/.cpp` | Utilisateur standard, amis et publications |
+| `UtilisateurPremium.h/.cpp` | Classe dérivée avec limite d'amis |
+| `ReseauSocial.h/.cpp` | Gestion de l'ensemble des utilisateurs |
+| `main.cpp` | Menu, saisies et données de départ |
 
-- C++17 : développement des classes et des fonctionnalités du réseau social.
+## Notions de POO utilisées
 
-### Bibliothèques C++
+- **Encapsulation** : attributs privés, accès par des méthodes.
+- **Héritage** : `UtilisateurPremium` dérive de `Utilisateur`.
+- **Polymorphisme** : `operator+=` est virtuel et redéfini pour appliquer la limite.
+- **Surcharge d'opérateurs** : `+=` pour ajouter un ami, `<<` pour l'affichage.
 
-- `iostream` : affichage et saisie dans la console.
-- `string` : gestion des noms, contenus et dates.
-- `vector` : gestion des listes d’amis, de publications et d’utilisateurs.
+## Compilation et exécution
 
-### Outils
+Prérequis : un compilateur C++17.
 
-- Visual Studio Code : environnement de développement.
-- GCC / G++ : compilation du programme.
-- Git : gestion des versions.
-- GitHub : collaboration et partage du code.
+```bash
+g++ -std=c++17 -Wall -Wextra *.cpp -o reseau_social
 
-## 4. Fonctionnalités principales
+# Linux / macOS
+./reseau_social
 
-### Gestion des utilisateurs standards
+# Windows (PowerShell)
+.\reseau_social.exe
+```
 
-- Création d’un utilisateur à partir de son nom.
-- Gestion de la liste des amis.
-- Ajout d’un ami sans duplication.
-- Ajout de publications.
-- Affichage des informations de l’utilisateur.
+## Règles de gestion
 
-### Gestion des utilisateurs premium
+- Les noms d'utilisateurs sont uniques.
+- Un utilisateur ne peut pas s'ajouter lui-même ni ajouter deux fois le même ami.
+- L'amitié est à sens unique.
+- Renommer ou supprimer un utilisateur met à jour les listes d'amis.
+- La limite premium ne peut pas être inférieure au nombre d'amis actuel.
 
-- Création d’un utilisateur premium.
-- Héritage des fonctionnalités de la classe `Utilisateur`.
-- Définition d’un nombre maximal d’amis.
-- Vérification de la possibilité d’ajouter un nouvel ami.
-- Ajout d’un ami dans la limite autorisée.
-- Affichage des informations de l’utilisateur premium.
+## Limite
 
-### Gestion des publications
+Les données sont gardées en mémoire et perdues à la fermeture.
 
-- Création d’une publication.
-- Enregistrement du contenu et de la date de publication.
-- Affichage des détails d’une publication.
+## Répartition des membres
 
-### Gestion du réseau social
-
-- Ajout des utilisateurs standards.
-- Ajout des utilisateurs premium.
-- Conservation des utilisateurs dans des listes distinctes.
-- Affichage des informations de tous les utilisateurs, de leurs amis et de leurs publications.
-
-### Surcharge des opérateurs
-
-- `+=` : ajout d’un ami à un utilisateur.
-- `<<` : affichage des informations d’un utilisateur, d’un utilisateur premium ou d’une publication.
-
-## 5. Organisation du travail
-
-Le projet est réalisé par un groupe de trois membres.
+Le projet est réalisé par un groupe de trois membres. La répartition des responsabilités est la suivante :
 
 | Membre | Responsabilités |
 |---|---|
-| Salma | Développement de la classe `Publication` et de ses fonctionnalités. Dans `main.cpp` : création et affichage des publications. |
-| Hajar | Développement des classes `Utilisateur` et `UtilisateurPremium`. Dans `main.cpp` : création des utilisateurs, ajout des amis et association des publications. |
-| Malak | Développement de la classe `ReseauSocial` et intégration finale. Dans `main.cpp` : création du réseau social, ajout des utilisateurs et affichage général. |
+| **Salma** | Développement des classes `Publication` et `UtilisateurPremium` (`.h/.cpp`). Gestion du contenu et de la date des publications, création des publications, gestion des utilisateurs premium, gestion de leur limite d'amis et redéfinition de `operator+=`. Dans `main.cpp` : création et gestion des publications et des utilisateurs premium. |
+| **Hajar** | Développement de la classe `Utilisateur` (`.h/.cpp`). Gestion des utilisateurs standards, ajout et suppression des amis, association des publications aux utilisateurs et gestion des informations personnelles. Dans `main.cpp` : création, affichage et gestion des utilisateurs standards et de leurs amis. |
+| **Malak** | Développement de la classe `ReseauSocial` (`.h/.cpp`). Gestion de l'ensemble des utilisateurs, ajout, recherche, modification et suppression des utilisateurs dans le réseau social. Dans `main.cpp` : création du réseau social et intégration de ses fonctionnalités. |
 
-Chaque membre développe les fichiers de sa partie et écrit également le code correspondant à sa responsabilité dans le même fichier `main.cpp`. Aucun fichier ou classe de test supplémentaire n’est prévu.
+### Organisation du travail avec GitHub
 
-Les différentes parties de `main.cpp` sont intégrées dans un ordre commun : d’abord les publications, ensuite les utilisateurs, puis le réseau social. Les membres doivent se coordonner pour utiliser les mêmes noms d’objets et éviter les modifications simultanées du fichier partagé.
+- Chaque membre développe les fichiers correspondant à sa responsabilité.
+- Les interfaces des classes doivent être définies et respectées afin d'assurer la compatibilité entre les différentes parties.
+- Chaque membre réalise également les modifications correspondant à sa partie dans `main.cpp`, en coordination avec les autres membres.
+- Les modifications sont envoyées sur GitHub à travers des commits et des branches dédiées.
+- L'intégration finale est réalisée après vérification de la compatibilité entre les différentes classes.
 
-## 6. Structure du projet
-
-| Fichier | Rôle |
-|---|---|
-| `Publication.h` | Déclaration de la classe `Publication`. |
-| `Publication.cpp` | Implémentation de la classe `Publication`. |
-| `Utilisateur.h` | Déclaration de la classe `Utilisateur`. |
-| `Utilisateur.cpp` | Implémentation de la classe `Utilisateur`. |
-| `UtilisateurPremium.h` | Déclaration de la classe `UtilisateurPremium`. |
-| `UtilisateurPremium.cpp` | Implémentation de la classe `UtilisateurPremium`. |
-| `ReseauSocial.h` | Déclaration de la classe `ReseauSocial`. |
-| `ReseauSocial.cpp` | Implémentation de la classe `ReseauSocial`. |
-| `main.cpp` | Création des objets, utilisation des fonctionnalités et affichage des résultats. |
-
-## 7. Principes de programmation orientée objet appliqués
-
-### Encapsulation
-
-Les attributs des classes sont déclarés privés et les méthodes publiques permettent de manipuler les données.
-
-### Héritage
-
-La classe `UtilisateurPremium` hérite de la classe `Utilisateur` et possède un attribut supplémentaire définissant le nombre maximal d’amis.
-
-### Composition
-
-Un utilisateur possède une liste de publications. La classe `Utilisateur` utilise donc des objets de type `Publication`.
-
-### Surcharge des opérateurs
-
-L’opérateur `+=` permet d’ajouter un ami et l’opérateur `<<` permet d’afficher les informations des objets.
-
-### Utilisation des vecteurs
-
-Les vecteurs permettent de gérer dynamiquement les listes d’amis, de publications et d’utilisateurs.
-
-## 8. Compilation et exécution
-
-### Prérequis
-
-- Un compilateur C++ compatible avec C++17, comme G++.
-- Visual Studio Code ou un autre environnement de développement.
-- Git pour récupérer et gérer le projet.
-
-### Étapes
-
-1. Récupérer le dépôt GitHub du projet.
-2. Ouvrir un terminal dans le dossier du projet.
-3. Compiler les fichiers sources :
-
-   ```bash
-   g++ -std=c++17 -Wall -Wextra main.cpp Publication.cpp Utilisateur.cpp UtilisateurPremium.cpp ReseauSocial.cpp -o reseau_social
-   ```
-
-4. Exécuter le programme :
-
-   ```bash
-   # Linux / macOS
-   ./reseau_social
-
-   # Windows (PowerShell)
-   .\reseau_social.exe
-   ```
-
-5. Vérifier la création des utilisateurs, l’ajout des amis, la gestion des publications et l’affichage du réseau social.
-
-## 9. Travail collaboratif avec GitHub
-
-Le travail est organisé autour des branches suivantes :
-
-| Branche | Responsabilité |
-|---|---|
-| `main` | Version stable du projet. |
-| `feature/publication` | Développement de la classe `Publication` (Salma). |
-| `feature/utilisateurs` | Développement des classes `Utilisateur` et `UtilisateurPremium` (Hajar). |
-| `feature/reseau-social` | Développement de la classe `ReseauSocial` et intégration finale (Malak). |
-
-Chaque membre travaille sur sa branche et partage ses modifications avec le groupe. Les fonctionnalités sont ensuite intégrées dans la branche `develop` après vérification. Une fois le projet complet et stable, `develop` est fusionnée dans `main`.
-
-Le fichier `main.cpp` étant commun aux trois membres, ses modifications doivent être coordonnées afin d’éviter les conflits Git. Les différentes parties sont ajoutées progressivement. Après l’intégration, le groupe vérifie que le projet compile et fonctionne correctement.
-
-## 10. Règles de gestion
-
-- Un utilisateur possède un nom, une liste d’amis et une liste de publications.
-- Un utilisateur peut ajouter des amis.
-- Un même ami ne doit pas être ajouté plusieurs fois.
-- Une publication contient un contenu et une date.
-- Un utilisateur peut posséder plusieurs publications.
-- Un utilisateur premium possède un nombre maximal d’amis défini lors de sa création.
-- Un utilisateur premium ne peut pas dépasser la limite autorisée.
-- Le réseau social gère séparément les utilisateurs standards et les utilisateurs premium.
-
-**Remarque :** le cahier des charges précise une limite d’amis pour les utilisateurs premium, mais n’en définit pas pour les utilisateurs standards. Le projet respecte cette règle sans ajouter de contrainte non demandée.
+Les différentes parties sont intégrées dans un seul programme principal. Aucun fichier ou classe de test supplémentaire n'est prévu.
