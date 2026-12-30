@@ -1,15 +1,14 @@
 #pragma once
 #include "Utilisateur.h"
-using namespace std;
 
 class UtilisateurPremium : public Utilisateur {
     int maxAmis;
 public:
-    UtilisateurPremium(const string& nom, int maxAmis);
+    UtilisateurPremium(const std::string& nom, int maxAmis);
     bool peutAjouterAmi() const;
     bool setMaxAmis(int nouveauMax);
-    void ajouterAmiPremium(const string& ami);
-    Utilisateur& operator+=(const string& ami) override;
+    void ajouterAmiPremium(const std::string& ami);
+    Utilisateur& operator+=(const std::string& ami) override;
 
-    friend ostream& operator<<(ostream& os, const UtilisateurPremium& u);
+    friend std::ostream& operator<<(std::ostream& os, const UtilisateurPremium& u);
 };

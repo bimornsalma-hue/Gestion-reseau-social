@@ -1,8 +1,6 @@
 #include "UtilisateurPremium.h"
-using namespace std;
 
-UtilisateurPremium::UtilisateurPremium(const 
-string& nom, int maxAmis)
+UtilisateurPremium::UtilisateurPremium(const std::string& nom, int maxAmis)
     : Utilisateur(nom), maxAmis(maxAmis) {}
 
 bool UtilisateurPremium::peutAjouterAmi() const {
@@ -16,26 +14,21 @@ bool UtilisateurPremium::setMaxAmis(int nouveauMax) {
     return true;
 }
 
-void UtilisateurPremium::ajouterAmiPremium(const 
-string& ami) {
+void UtilisateurPremium::ajouterAmiPremium(const std::string& ami) {
     if (!peutAjouterAmi()) {
-        
-        cout << "Limite de " << maxAmis << " amis atteinte pour "
+        std::cout << "Limite de " << maxAmis << " amis atteinte pour "
                   << getNom() << ".\n";
         return;
     }
     Utilisateur::operator+=(ami);
 }
 
-Utilisateur& UtilisateurPremium::operator+=(const 
-string& ami) {
+Utilisateur& UtilisateurPremium::operator+=(const std::string& ami) {
     ajouterAmiPremium(ami);
     return *this;
 }
 
-
-ostream& operator<<(
-    ostream& os, const UtilisateurPremium& u) {
+std::ostream& operator<<(std::ostream& os, const UtilisateurPremium& u) {
     os << "*** PREMIUM (max " << u.maxAmis << " amis) ***\n";
     return os << static_cast<const Utilisateur&>(u);
 }
